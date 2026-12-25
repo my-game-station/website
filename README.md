@@ -2,7 +2,7 @@
   <img src="assets/logo.svg" width="112" alt="">
 </p>
 
-<h1 align="center">mygamestation.app</h1>
+<h1 align="center">files.mygamestation.app</h1>
 
 <p align="center"><b>The files the MyGS app reads.</b></p>
 
