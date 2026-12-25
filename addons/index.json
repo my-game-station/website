@@ -1,6 +1,6 @@
 {
   "certificate": {
-    "signature": "o50ohI9yYyC4mWm+CgKAj3ZFCVoQGCQRNqPOzIKpMOiLKeLuiIdmw1IPxyJ97nrjwP9jF+E/DyWlhFoCoRLaDQ=="
+    "signature": "oWpdHlgsrLK2M1Ho4E70YX8iDqCxVEVbtNNtsHUJ0Xp27UYV18RKNdlnDwKGo8DNVCOZvVPC0Ei3rNRdCsX2Dg=="
   },
   "entries": [
     {
@@ -21,8 +21,8 @@
   ],
   "format": 1,
   "key": "Jx5QIrqPTH8YCil+A3T+rXnGpZqclQWHdK582oaXEDQ=",
-  "name": "MyGS Extensions",
+  "name": "MyGS Add-ons",
   "publisher": "MyGS",
-  "serial": 4,
-  "url": "https://files.mygamestation.app/extensions/index.json"
+  "serial": 5,
+  "url": "https://files.mygamestation.app/addons/index.json"
 }
