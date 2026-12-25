@@ -5,9 +5,9 @@
   "entries": [
     {
       "description": "Plays PlayStation 5 games. Needs your own game folders.",
-      "icon": "https://raw.githubusercontent.com/my-game-station/kytyps5-gs/main/assets/ags/icon.png",
+      "icon": "https://raw.githubusercontent.com/my-game-station/kytyps5-gs/main/assets/mygs/icon.png",
       "id": "kytyps5",
-      "logo": "https://raw.githubusercontent.com/my-game-station/kytyps5-gs/main/assets/ags/logo.png",
+      "logo": "https://raw.githubusercontent.com/my-game-station/kytyps5-gs/main/assets/mygs/logo.png",
       "name": "KytyPS5",
       "origin": "PlayStation 5",
       "publisher": "MyGS",
@@ -16,13 +16,13 @@
         "ps5"
       ],
       "type": "emulator",
-      "updated": "2026-12-22"
+      "updated": "2026-12-25"
     }
   ],
   "format": 1,
   "key": "Jx5QIrqPTH8YCil+A3T+rXnGpZqclQWHdK582oaXEDQ=",
   "name": "MyGS Add-ons",
   "publisher": "MyGS",
-  "serial": 5,
+  "serial": 6,
   "url": "https://files.mygamestation.app/addons/index.json"
 }
