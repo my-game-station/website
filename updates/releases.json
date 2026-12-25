@@ -1,1 +1,49 @@
-[]
+[
+ {
+  "tag_name": "v0.52.2",
+  "prerelease": true,
+  "html_url": "https://github.com/my-game-station/mygs/releases/tag/v0.52.2",
+  "assets": [
+   {
+    "name": "AGS-0.52.2-x86_64.AppImage",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/AGS-0.52.2-x86_64.AppImage",
+    "digest": "sha256:0e727c1878a7c7f6b2f788961f7838c2d1a82c5c41a86ee2397f9cf4137657b4"
+   },
+   {
+    "name": "ags-desktop-0.52.2-1-x86_64.pkg.tar.zst",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-desktop-0.52.2-1-x86_64.pkg.tar.zst",
+    "digest": "sha256:7b502837bc0b88eca0c9687dbf6d5acd34f89846041faccaa972d0fc26145924"
+   },
+   {
+    "name": "ags-desktop-0.52.2-1.fc45.x86_64.rpm",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-desktop-0.52.2-1.fc45.x86_64.rpm",
+    "digest": "sha256:1810a684b97631b5965bc6b91fb037e6ed8956e194a73c0250d8dc255767a1cd"
+   },
+   {
+    "name": "ags-desktop_0.52.2-1_amd64.deb",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-desktop_0.52.2-1_amd64.deb",
+    "digest": "sha256:3ae9e8b829016e876931ceaea4c65ea7e3f750b827912b1f656167afe2d62fdc"
+   },
+   {
+    "name": "ags-launcher-0.52.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-launcher-0.52.2.apk",
+    "digest": "sha256:8f9334a8ef6c820caf06e69d0a50adbfecfa39e999fba6d8f3f12eea46d50850"
+   },
+   {
+    "name": "ags-phone-0.52.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-phone-0.52.2.apk",
+    "digest": "sha256:c1279102f348d5c3152d75885c87ec053f63e9af08c3b215937c1c52ef195462"
+   },
+   {
+    "name": "ags-tv-0.52.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/ags-tv-0.52.2.apk",
+    "digest": "sha256:0b3b7631e14f3f43047749c9c50af44417017ebda4c8f35905a5fc40dcf47387"
+   },
+   {
+    "name": "SHA256SUMS",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.52.2/SHA256SUMS",
+    "digest": "sha256:655eefa8d27ec3f29e56b0de340702c7dbf9916589a887bee343c33d556ff413"
+   }
+  ]
+ }
+]
