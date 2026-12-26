@@ -10,7 +10,6 @@
 | --- | --- |
 | `updates/releases.json` | The releases the app can offer |
 | `addons/index.json` | The official add-on list, made in [addons](https://github.com/my-game-station/addons) |
-| `install.sh` | The Linux installer, given out at `install.mygamestation.app` |
 | `links/` | The small Cloudflare program behind `get.mygamestation.app` and `install.mygamestation.app` |
 | `recompgs/index.json` | The RecompGS list, made in [recompgs](https://github.com/my-game-station/recompgs) |
 

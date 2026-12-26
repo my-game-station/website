@@ -2,6 +2,8 @@
 // get.mygamestation.app/info/<system> says the same as text, for the install script: version, address, SHA-256.
 // install.mygamestation.app gives the install script.
 const FILES = "https://files.mygamestation.app/";
+// The script lives with the app it installs.
+const INSTALLER = "https://raw.githubusercontent.com/my-game-station/mygs/main/install.sh";
 const RELEASES = "https://github.com/my-game-station/mygs/releases/";
 const GUIDES = "https://github.com/my-game-station/mygs#install";
 const NAMES = {
@@ -43,7 +45,7 @@ export default {
     // A script or a program is never given over plain HTTP, where someone on the way could change it.
     if (url.protocol === "http:") return Response.redirect(`https://${url.host}${url.pathname}`, 301);
     if (url.hostname.startsWith("install.")) {
-      const script = await read(FILES + "install.sh");
+      const script = await read(INSTALLER);
       return script.ok ? text(await script.text()) : text("echo 'The MyGS installer is not available right now. Try again later.' >&2; exit 1\n", 503);
     }
     const [, first, second, ...rest] = url.pathname.replace(/\/$/, "").split("/");

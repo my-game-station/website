@@ -6,10 +6,12 @@ set -eu
 
 links=https://get.mygamestation.app/info
 work=
+# "installed", or "updated" once a MyGS is found here.
+done=installed
 
 say() { printf '%s\n' "$*"; }
 fail() {
-	printf 'MyGS was not installed. %s\n' "$*" >&2
+	printf 'MyGS was not %s. %s\n' "$done" "$*" >&2
 	exit 1
 }
 fetch() {
@@ -45,6 +47,16 @@ choose() {
 	esac
 }
 
+# The version that is installed the way this script installs, or nothing.
+current() {
+	case $system in
+		arch) pacman -Q mygs 2>/dev/null | sed 's/^mygs //; s/-[^-]*$//' ;;
+		fedora) ! rpm -q mygs >/dev/null 2>&1 || rpm -q --qf '%{VERSION}' mygs ;;
+		ubuntu) dpkg-query -W -f='${db:Status-Status} ${Version}' mygs 2>/dev/null | sed -n 's/^installed //p' | sed 's/-[^-]*$//' ;;
+		linux) sed -n '1s/-.*//p' "$HOME/.local/opt/mygs-desktop/BUILD_ID" 2>/dev/null ;;
+	esac || :
+}
+
 multilib() { pacman-conf --repo multilib >/dev/null 2>&1; }
 
 # The 32-bit driver of each graphics card, so pacman does not have to guess one.
@@ -70,12 +82,16 @@ firewall() {
 }
 
 plan() {
-	say "MyGS $version for $PRETTY_NAME. This will:"
+	if [ -n "$old" ]; then
+		say "MyGS $old is installed. This updates it to $version on $PRETTY_NAME. It will:"
+	else
+		say "This installs MyGS $version on $PRETTY_NAME. It will:"
+	fi
 	say "  - download $file from GitHub and check it"
 	case $system in
 		arch)
 			multilib || say '  - turn on the [multilib] repository in /etc/pacman.conf (32-bit libraries for games)'
-			say '  - update the system and install MyGS with pacman'
+			say '  - bring the system up to date, then install the package with pacman'
 			;;
 		fedora) say '  - install it with dnf, with the libraries it needs' ;;
 		ubuntu) say '  - turn on 32-bit packages, and install it with apt, with the libraries it needs' ;;
@@ -152,6 +168,14 @@ main() {
 	END
 	file=${url##*/}
 	case $url in https://github.com/my-game-station/mygs/releases/download/v"$version"/"$file") ;; *) fail 'The download address is not one of ours.' ;; esac
+	old=$(current)
+	if [ -n "$old" ]; then
+		if at_least "$old" "$version"; then
+			say "MyGS $old is installed, and that is the newest version."
+			exit 0
+		fi
+		done=updated
+	fi
 	wall=$(firewall)
 	plan
 	agreed
@@ -166,7 +190,13 @@ main() {
 	printf '%s  %s\n' "$sum" "$work/$file" | sha256sum -c --quiet >/dev/null 2>&1 || fail 'The download is damaged. Try again.'
 	"install_$system"
 	[ "$system" = linux ] || [ -z "$wall" ] || open_firewall
-	say "MyGS $version is installed. Open MyGS from the menu."
+	if [ -z "$old" ]; then
+		say "MyGS $version is installed. Open MyGS from the menu."
+	elif pgrep -x mygs >/dev/null 2>&1; then
+		say "MyGS is updated to $version. Quit it from its tray icon and open it again to use the new version."
+	else
+		say "MyGS is updated to $version."
+	fi
 }
 
 # Last, so a download cut short runs nothing.

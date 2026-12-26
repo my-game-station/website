@@ -1,5 +1,57 @@
 [
  {
+  "tag_name": "v0.53.2",
+  "prerelease": true,
+  "html_url": "https://github.com/my-game-station/mygs/releases/tag/v0.53.2",
+  "assets": [
+   {
+    "name": "mygs-0.53.2-1-x86_64.pkg.tar.zst",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-0.53.2-1-x86_64.pkg.tar.zst",
+    "digest": "sha256:31aec57b5542441369ad8366829a4c4f15f9cd7e40a29c4ae1c608683b0fee26"
+   },
+   {
+    "name": "mygs-0.53.2-1.fc45.x86_64.rpm",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-0.53.2-1.fc45.x86_64.rpm",
+    "digest": "sha256:59ed3ffd4d579def6b2dfb2cbf075246af3d18266fcea026def4cd0ac6dcf3b3"
+   },
+   {
+    "name": "mygs-0.53.2-linux-x86_64.tar.zst",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-0.53.2-linux-x86_64.tar.zst",
+    "digest": "sha256:febb31e41ae0ef11043e15369af351c93817b5a2103463cc9636d5e19c7aedb5"
+   },
+   {
+    "name": "MyGS-0.53.2-x86_64.AppImage",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/MyGS-0.53.2-x86_64.AppImage",
+    "digest": "sha256:3f33f5070a62a3832b900d507d959154058ba8689406bf1e1377d44a9aeea8f4"
+   },
+   {
+    "name": "mygs-phone-0.53.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-phone-0.53.2.apk",
+    "digest": "sha256:09be14fabdab34f3f167bd54afdca93a1c02ca40a3a0b9186a03f035a52184ef"
+   },
+   {
+    "name": "mygs-tv-0.53.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-tv-0.53.2.apk",
+    "digest": "sha256:cab5819b8a3375a67424b044842efe5552b75a06592c02b69d08cac6f65b186f"
+   },
+   {
+    "name": "mygs-tv-launcher-0.53.2.apk",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs-tv-launcher-0.53.2.apk",
+    "digest": "sha256:a9bf7526b27bb47bda528c06e5a3ddc1daf8c541dd1bfeb86b583188c8d7f541"
+   },
+   {
+    "name": "mygs_0.53.2-1_amd64.deb",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/mygs_0.53.2-1_amd64.deb",
+    "digest": "sha256:e261e1fa5ed335123e74df7c52e945f8c62d5a29b4940bc6ec9a68c951a2dc70"
+   },
+   {
+    "name": "SHA256SUMS",
+    "browser_download_url": "https://github.com/my-game-station/mygs/releases/download/v0.53.2/SHA256SUMS",
+    "digest": "sha256:3e819835329d76b042847e7ce9d4a5c851bdc9a4c326569f64b1bf1ce28b26c1"
+   }
+  ]
+ },
+ {
   "tag_name": "v0.53.1",
   "prerelease": true,
   "html_url": "https://github.com/my-game-station/mygs/releases/tag/v0.53.1",
