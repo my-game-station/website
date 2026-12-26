@@ -45,3 +45,16 @@ test("without the list a browser gets the releases page and the script an error"
   assert.match((await ask("https://get.mygamestation.app/arch", null)).headers.get("location"), /releases\/$/);
   assert.equal((await ask("https://get.mygamestation.app/info/arch", null)).status, 503);
 });
+
+test("the repository sends packages to their release and gives only its own indexes", async () => {
+  const seen = [];
+  const repo = path => worker.fetch(new Request("https://repo.mygamestation.app" + path), {}, {}, async u => { seen.push(u); return new Response("index"); });
+  for (const [path, version, name] of [["/fedora/x86_64/mygs-1.2.3-1.fc45.x86_64.rpm", "1.2.3"], ["/ubuntu/mygs_1.2.3-1_amd64.deb", "1.2.3"], ["/arch/x86_64/mygs-1.2.3-1-x86_64.pkg.tar.zst", "1.2.3"], ["/arch/x86_64/mygs-1.2.3-1-x86_64.pkg.tar.zst.sig", "1.2.3"]]) {
+    const reply = await repo(path);
+    assert.equal(reply.headers.get("location"), `https://github.com/my-game-station/mygs/releases/download/v${version}/${path.split("/").pop()}`);
+  }
+  assert.deepEqual(seen, []);
+  for (const path of ["/mygs.asc", "/fedora/x86_64/repodata/repomd.xml.asc", "/ubuntu/InRelease", "/arch/x86_64/mygs.db.sig"]) assert.equal(await (await repo(path)).text(), "index", path);
+  assert.ok(seen.every(u => /^https:\/\/files\.mygamestation\.app\/repo\/.*\?\d+$/.test(u)));
+  for (const path of ["/updates/releases.json", "/ubuntu/../updates/releases.json", "/fedora/x86_64/other-1.2.3-1.fc45.x86_64.rpm", "/arch/x86_64/", "/ubuntu/%2e%2e/install.sh"]) assert.equal((await repo(path)).status, 404, path);
+});
