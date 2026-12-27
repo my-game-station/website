@@ -1,6 +1,8 @@
 // get.mygamestation.app/<system> sends a browser to the newest file of that system on GitHub.
 // get.mygamestation.app/info/<system> says the same as text, for the install script: version, address, SHA-256.
 // install.mygamestation.app gives the install script.
+// repo.mygamestation.app is the package repository of dnf, apt and pacman: the signed indexes come from repo/ of this site,
+// and a package from its GitHub release. The indexes hold every package's checksum.
 const FILES = "https://files.mygamestation.app/";
 // The script lives with the app it installs.
 const INSTALLER = "https://raw.githubusercontent.com/my-game-station/mygs/main/install.sh";
@@ -16,6 +18,26 @@ const NAMES = {
   tv: v => `mygs-tv-${v}.apk`,
   "tv-launcher": v => `mygs-tv-launcher-${v}.apk`,
 };
+
+/** The package files the three indexes name, with the version in them. */
+const PACKAGES = [
+  /^\/fedora\/x86_64\/(mygs-(\d+\.\d+\.\d+)-1\.fc\d+\.x86_64\.rpm)$/,
+  /^\/ubuntu\/(mygs_(\d+\.\d+\.\d+)-1_amd64\.deb)$/,
+  /^\/arch\/x86_64\/(mygs-(\d+\.\d+\.\d+)-1-x86_64\.pkg\.tar\.zst(?:\.sig)?)$/,
+];
+const INDEXES = /^\/(mygs\.asc|fedora\/mygs\.repo|fedora\/x86_64\/repodata\/[\w.-]+|ubuntu\/(InRelease|Packages|Packages\.gz|mygs\.sources)|arch\/x86_64\/mygs\.(db|files)(\.sig)?)$/;
+
+async function repository(path, read) {
+  for (const pattern of PACKAGES) {
+    const found = pattern.exec(path);
+    if (found) return Response.redirect(`${RELEASES}download/v${found[2]}/${found[1]}`, 302);
+  }
+  if (!INDEXES.test(path)) return text("Not in this repository.\n", 404);
+  // The minute in the address keeps an old index out of a cache on the way: index and signature must be of one release.
+  const file = await read(`${FILES}repo${path}?${Math.floor(Date.now() / 60000)}`);
+  if (!file.ok) return text("Not available right now.\n", file.status === 404 ? 404 : 503);
+  return new Response(file.body, { headers: { "content-type": "application/octet-stream", "cache-control": "no-cache", "x-content-type-options": "nosniff" } });
+}
 
 const parts = tag => /^v(\d+)\.(\d+)\.(\d+)$/.exec(tag)?.slice(1).map(Number);
 const newer = (a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2];
@@ -48,6 +70,7 @@ export default {
       const script = await read(INSTALLER);
       return script.ok ? text(await script.text()) : text("echo 'The MyGS installer is not available right now. Try again later.' >&2; exit 1\n", 503);
     }
+    if (url.hostname.startsWith("repo.")) return url.pathname === "/" ? Response.redirect(GUIDES, 302) : repository(url.pathname, read);
     const [, first, second, ...rest] = url.pathname.replace(/\/$/, "").split("/");
     if (!first) return Response.redirect(GUIDES, 302);
     const info = first === "info";
