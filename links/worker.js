@@ -27,7 +27,28 @@ const PACKAGES = [
 ];
 const INDEXES = /^\/(mygs\.asc|fedora\/mygs\.repo|fedora\/x86_64\/repodata\/[\w.-]+|ubuntu\/(InRelease|Packages|Packages\.gz|mygs\.sources)|arch\/x86_64\/mygs\.(db|files)(\.sig)?)$/;
 
+/** The Flatpak repository: small files from this site, large ones from the release that `large` names, under the SHA-256 of
+ *  their path (tools/flatpak_repo.py). Flatpak checks all of them against the signed summary. */
+const FLATPAK = /^\/flatpak\/(config|summary|summary\.sig|mygs\.flatpakrepo|MyGS\.flatpakref|(summaries|objects|deltas|delta-indexes|appstream)\/[\w.+-]+(\/[\w.+-]+)*)$/;
+
+async function flatpak(path, read) {
+  const site = `${FILES}repo/flatpak/`;
+  // An index of one release must not come with the signature of another.
+  const fresh = /^summar/.test(path) ? `?${Math.floor(Date.now() / 60000)}` : "";
+  const file = await read(`${site}${path.replaceAll("+", "%2B")}${fresh}`);
+  if (file.ok) return new Response(file.body, { headers: { "content-type": "application/octet-stream", "cache-control": "no-cache", "x-content-type-options": "nosniff" } });
+  if (file.status !== 404) return text("Not available right now.\n", 503);
+  if (!/^(objects|deltas)\//.test(path)) return text("Not in this repository.\n", 404);
+  const large = await read(`${site}large`);
+  const address = large.ok ? (await large.text()).trim() : "";
+  if (!address.startsWith("https://github.com/my-game-station/")) return text("Not available right now.\n", 503);
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(path)));
+  return Response.redirect(address + Array.from(digest, b => b.toString(16).padStart(2, "0")).join(""), 302);
+}
+
 async function repository(path, read) {
+  const [, wanted] = FLATPAK.exec(path.replaceAll("%2B", "+")) ?? [];
+  if (wanted && !wanted.split("/").some(part => /^\.+$/.test(part))) return flatpak(wanted, read);
   for (const pattern of PACKAGES) {
     const found = pattern.exec(path);
     if (found) return Response.redirect(`${RELEASES}download/v${found[2]}/${found[1]}`, 302);

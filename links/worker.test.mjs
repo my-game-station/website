@@ -58,3 +58,19 @@ test("the repository sends packages to their release and gives only its own inde
   assert.ok(seen.every(u => /^https:\/\/files\.mygamestation\.app\/repo\/.*\?\d+$/.test(u)));
   for (const path of ["/updates/releases.json", "/ubuntu/../updates/releases.json", "/fedora/x86_64/other-1.2.3-1.fc45.x86_64.rpm", "/arch/x86_64/", "/ubuntu/%2e%2e/install.sh"]) assert.equal((await repo(path)).status, 404, path);
 });
+
+test("the Flatpak repository gives small files itself and sends large ones to the release", async () => {
+  const site = { summary: "S", large: "https://github.com/my-game-station/mygs/releases/download/v1/\n", "deltas/a%2Bb/superblock": "D" };
+  const get = (path, files = site) => worker.fetch(new Request(`https://repo.mygamestation.app/flatpak/${path}`), {}, {}, async url => {
+    const name = url.split("/repo/flatpak/")[1].split("?")[0];
+    return name in files ? new Response(files[name]) : new Response("", { status: 404 });
+  });
+  assert.equal(await (await get("summary")).text(), "S");
+  assert.equal(await (await get("deltas/a+b/superblock")).text(), "D");
+  const large = await get("deltas/a%2Bb/0");
+  assert.equal(large.status, 302);
+  assert.equal(large.headers.get("location"), "https://github.com/my-game-station/mygs/releases/download/v1/5bbf0c04ee0c053febaa7373417fdb328a6f1eb5132ff6acd20b366d0c851471");
+  for (const path of ["large", "refs/heads/x", "objects/../large", "config", "%zz", "summary.idx"]) assert.equal((await get(path)).status, 404, path);
+  // Only a release of ours, whatever the site says.
+  assert.equal((await get("objects/aa/b.filez", { large: "https://example.com/" })).status, 503);
+});
