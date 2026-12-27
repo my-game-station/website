@@ -30,7 +30,7 @@
       "tags": [
         "ps5"
       ],
-      "type": "emulator",
+      "type": "launcher",
       "updated": "2026-12-27"
     }
   ],
@@ -38,6 +38,6 @@
   "key": "Jx5QIrqPTH8YCil+A3T+rXnGpZqclQWHdK582oaXEDQ=",
   "name": "MyGS Add-ons",
   "publisher": "MyGS",
-  "serial": 7,
+  "serial": 8,
   "url": "https://files.mygamestation.app/addons/index.json"
 }
