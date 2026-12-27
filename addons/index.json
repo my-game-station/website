@@ -17,12 +17,27 @@
       ],
       "type": "emulator",
       "updated": "2026-12-25"
+    },
+    {
+      "description": "Plays Astro Bot as a native Linux game. Needs your own game dump.",
+      "icon": "https://raw.githubusercontent.com/my-game-station/astroport-gs/main/assets/icon.png",
+      "id": "astroport",
+      "logo": "https://raw.githubusercontent.com/my-game-station/astroport-gs/main/assets/logo.png",
+      "name": "AstroPort",
+      "origin": "PlayStation 5",
+      "publisher": "MyGS",
+      "repository": "https://github.com/my-game-station/astroport-gs",
+      "tags": [
+        "ps5"
+      ],
+      "type": "emulator",
+      "updated": "2026-12-27"
     }
   ],
   "format": 1,
   "key": "Jx5QIrqPTH8YCil+A3T+rXnGpZqclQWHdK582oaXEDQ=",
   "name": "MyGS Add-ons",
   "publisher": "MyGS",
-  "serial": 6,
+  "serial": 7,
   "url": "https://files.mygamestation.app/addons/index.json"
 }
