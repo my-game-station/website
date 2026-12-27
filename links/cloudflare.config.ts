@@ -5,6 +5,6 @@ export default {
     name: "mygs-links",
     entrypoint,
     compatibilityDate: "2026-12-01",
-    domains: ["get.mygamestation.app", "install.mygamestation.app"],
+    domains: ["get.mygamestation.app", "install.mygamestation.app", "repo.mygamestation.app"],
   },
 };
