@@ -1,0 +1,5 @@
+Types: deb
+URIs: https://repo.mygamestation.app/ubuntu
+Suites: ./
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/mygs.asc
