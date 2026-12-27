@@ -1,0 +1,10 @@
+[Flatpak Ref]
+Title=MyGS
+Name=app.mygamestation.MyGS
+Branch=stable
+Url=https://repo.mygamestation.app/flatpak/
+SuggestRemoteName=mygs
+Homepage=https://github.com/my-game-station/mygs
+IsRuntime=false
+RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo
+GPGKey=mDMEazCXUxYJKwYBBAHaRw8BAQdA1XfEUqqkGIRT1eL1hpFF70Dai8IQaTCVCi2eKqQgvrG0DU15R1MgcGFja2FnZXOIkAQTFgoAOBYhBChVT4wh8adISQRljLZy5ewUzYkLBQJrMJdTAhsDBQsJCAcCBhUKCQgLAgQWAgMBAh4BAheAAAoJELZy5ewUzYkL3OgA/iMjbjZY39eZE1G8sADwoiw4k3i44c8NnhG8wwFrO3f9AP9mRXIetVB2o1Nonj3VsVlJ8tutraa9Xgbp+DhEhKi2DQ==
