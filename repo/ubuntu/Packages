@@ -1,16 +1,16 @@
 Package: mygs
-Version: 0.55.8-1
+Version: 0.55.9-1
 Architecture: amd64
 Maintainer: MyGS <https://github.com/my-game-station/mygs/issues>
-Installed-Size: 117164
-Depends: libc6 (>= 2.44), python3, util-linux, coreutils, hicolor-icon-theme, libwebkit2gtk-4.1-0, libvulkan1, libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libgstreamer1.0-0, libgstreamer-plugins-base1.0-0, libgstreamer-plugins-bad1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, gstreamer1.0-pipewire, pulseaudio-utils, libseat1, libluajit-5.1-2, libsdl3-0, libei1, libudev1, liblzma5, libxmu6, curl, gstreamer1.0-tools, libopengl0, libx11-6:i386, libxext6:i386, libxfixes3:i386, libxi6:i386, libxrandr2:i386, libxcursor1:i386, libxcomposite1:i386, libxrender1:i386, libxinerama1:i386, libxxf86vm1:i386, libpulse0:i386, libfreetype6:i386, libfontconfig1:i386, libgnutls30t64:i386, libgl1:i386, libegl1:i386, libvulkan1:i386, mesa-vulkan-drivers:i386, libgl1-mesa-dri:i386
+Installed-Size: 115920
+Depends: libc6 (>= 2.43), python3, util-linux, coreutils, hicolor-icon-theme, libwebkit2gtk-4.1-0, libvulkan1, libegl1, libgl1, libxkbcommon0, libxkbcommon-x11-0, libwayland-client0, libx11-6, libx11-xcb1, libxcb1, libxcursor1, libxi6, libxrandr2, libgstreamer1.0-0, libgstreamer-plugins-base1.0-0, libgstreamer-plugins-bad1.0-0, gstreamer1.0-plugins-base, gstreamer1.0-plugins-good, gstreamer1.0-plugins-bad, gstreamer1.0-libav, gstreamer1.0-pipewire, pulseaudio-utils, libseat1, libluajit-5.1-2, libsdl3-0, libei1, libudev1, liblzma5, libxmu6, curl, gstreamer1.0-tools, libopengl0, libx11-6:i386, libxext6:i386, libxfixes3:i386, libxi6:i386, libxrandr2:i386, libxcursor1:i386, libxcomposite1:i386, libxrender1:i386, libxinerama1:i386, libxxf86vm1:i386, libpulse0:i386, libfreetype6:i386, libfontconfig1:i386, libgnutls30t64:i386, libgl1:i386, libegl1:i386, libvulkan1:i386, mesa-vulkan-drivers:i386, libgl1-mesa-dri:i386
 Section: games
 Priority: optional
 Homepage: https://github.com/my-game-station/mygs
 Description: MyGS game launcher and game streaming host
  MyGS is one place for every game: a launcher for Steam, Epic, emulators and local
  games, plus game streaming between your devices.
-Filename: ./mygs_0.55.8-1_amd64.deb
-Size: 39368832
-SHA256: 9fb93d4500ceb2707bd43ff9c2b450a9370a2de330f3436b95ad30d57d483164
+Filename: ./mygs_0.55.9-1_amd64.deb
+Size: 38783490
+SHA256: 55c19caa782db488594bbab6bf072d28897eab22a001595d9760adb1dd0c2c0a
 
